@@ -1,0 +1,10 @@
+{% extends 'base.html' %}{% block content %}<a class="back-link" href="{% url 'ventas' %}">← Volver a ventas</a>
+<div class="page-heading"><div><span class="eyebrow">NUEVA OPERACIÓN</span><h1>Registra una venta<span class="accent">.</span></h1><p>El stock se descuenta al confirmar. Los precios se toman del catálogo.</p></div></div>
+<form method="post" id="venta-form">{% csrf_token %}{{ form.non_field_errors }}
+<div class="sale-grid"><section class="panel sale-lines"><h2>Productos de la venta</h2><p class="muted">Elige los productos y las cantidades.</p>{{ lineas.management_form }}{{ lineas.non_form_errors }}
+<div class="field"><label for="{{ form.cliente.id_for_label }}">Cliente (opcional)</label>{{ form.cliente }}{{ form.cliente.errors }}</div>
+<div id="lineas">{% for linea in lineas %}<div class="sale-line"><div class="field"><label for="{{ linea.producto.id_for_label }}">Producto</label>{{ linea.producto }}{{ linea.producto.errors }}</div><div class="field"><label for="{{ linea.cantidad.id_for_label }}">Cantidad</label>{{ linea.cantidad }}{{ linea.cantidad.errors }}</div><span class="line-info muted"></span></div>{% endfor %}</div>
+<button type="button" id="agregar-linea" class="button secondary">＋ Agregar otra línea</button>
+<template id="linea-vacia"><div class="sale-line"><div class="field"><label for="{{ lineas.empty_form.producto.id_for_label }}">Producto</label>{{ lineas.empty_form.producto }}</div><div class="field"><label for="{{ lineas.empty_form.cantidad.id_for_label }}">Cantidad</label>{{ lineas.empty_form.cantidad }}</div><span class="line-info muted"></span></div></template></section>
+<aside class="panel sale-summary"><span class="eyebrow">RESUMEN</span><h2>Total estimado</h2><strong id="total-venta">S/ 0.00</strong><p>La venta se valida y calcula al guardarse.</p><button class="button wide" id="confirmar-venta">Confirmar venta →</button><a class="back-link" href="{% url 'ventas' %}">Cancelar</a><small>Registro interno. No es un comprobante de pago electrónico.</small></aside></div></form>
+{{ precios|json_script:'datos-productos' }}{% endblock %}

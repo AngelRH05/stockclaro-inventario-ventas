@@ -1,0 +1,11 @@
+{% extends 'base.html' %}{% block content %}
+<div class="login-layout"><section class="login-intro"><a class="brand" href="{% url 'inicio' %}"><span class="brand-icon">S</span> StockClaro.</a>
+<span class="eyebrow">MENOS DESORDEN. MÁS CLARIDAD.</span><h1>Conoce tu stock.<br>Haz crecer tus ideas.</h1><p>Productos, movimientos y ventas conectados para que cada unidad cuente.</p>
+<div class="login-visual"><div><span>INVENTARIO</span><strong>Todo en su lugar.</strong></div><i>▦</i></div><small>Un proyecto de Ángel Gabriel Reyes Huayta.</small></section>
+<section class="login-card"><span class="eyebrow">BIENVENIDO</span><h2>Ingresa a tu espacio</h2><p class="muted">Continúa con la gestión de tu tienda.</p>
+<form method="post">{% csrf_token %}{{ form.non_field_errors }}
+<label for="{{ form.username.id_for_label }}">Usuario</label>{{ form.username }}{{ form.username.errors }}
+<label for="{{ form.password.id_for_label }}">Contraseña</label>{{ form.password }}{{ form.password.errors }}
+{% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}<button class="button wide">Ingresar <span>→</span></button></form>
+<p class="login-hint">Usa la cuenta local creada al preparar tu demostración.</p></section></div>
+{% endblock %}

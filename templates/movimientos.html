@@ -1,0 +1,5 @@
+{% extends 'base.html' %}{% block content %}
+<div class="page-heading"><div><span class="eyebrow">TRAZABILIDAD</span><h1>Cada movimiento<span class="accent">.</span></h1><p>Últimos 200 registros de entradas, salidas y ventas.</p></div><a class="button" href="{% url 'movimiento_nuevo' %}">＋ Registrar movimiento</a></div>
+<section class="panel table-wrap"><table><thead><tr><th>Fecha</th><th>Producto</th><th>Tipo</th><th>Cantidad</th><th>Motivo</th><th>Responsable</th></tr></thead><tbody>
+{% for m in movimientos %}<tr><td>{{ m.fecha|date:'d/m/Y H:i' }}</td><td><strong>{{ m.producto.nombre }}</strong><small>{{ m.producto.sku }}</small></td><td><span class="pill {% if m.tipo == 'ENTRADA' %}green{% else %}amber{% endif %}">{{ m.get_tipo_display }}</span></td><td>{% if m.tipo == 'ENTRADA' %}+{% else %}−{% endif %}{{ m.cantidad }}</td><td>{% if m.venta %}<a href="{% url 'venta_detalle' m.venta.pk %}">{{ m.motivo }}</a>{% else %}{{ m.motivo }}{% endif %}</td><td>{{ m.usuario.username }}</td></tr>{% empty %}<tr><td colspan="6" class="empty">Aún no hay movimientos. Registra tu primera entrada.</td></tr>{% endfor %}
+</tbody></table></section>{% endblock %}

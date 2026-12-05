@@ -1,0 +1,19 @@
+{% extends 'base.html' %}{% block content %}
+<div class="page-heading"><div><span class="eyebrow">VISTA GENERAL · {{ hoy|date:'d M Y' }}</span><h1>Todo bajo control<span class="accent">.</span></h1><p>Una mirada clara a lo que está pasando en tu tienda.</p></div><a class="button" href="{% url 'venta_nueva' %}">＋ Nueva venta</a></div>
+<section class="metrics" aria-label="Indicadores del negocio">
+<article class="metric"><span>Ventas de hoy</span><strong>S/ {{ ingresos|floatformat:2 }}</strong><small>{{ ventas_count }} operaciones registradas</small><b>↗</b></article>
+<article class="metric"><span>Productos activos</span><strong>{{ productos_count }}</strong><small>En tu catálogo</small><b>▦</b></article>
+<article class="metric"><span>Unidades disponibles</span><strong>{{ unidades }}</strong><small>Stock total actual</small><b>◫</b></article>
+<article class="metric warning"><span>Requieren reposición</span><strong>{{ alertas|length }}</strong><small>En el mínimo o por debajo</small><b>!</b></article>
+</section>
+<div class="dashboard-grid"><section class="panel"><div class="panel-title"><div><h2>Últimas ventas</h2><p>El movimiento más reciente de tu negocio.</p></div><a class="text-link" href="{% url 'ventas' %}">Ver todas ↗</a></div>
+<div class="table-wrap"><table><thead><tr><th>Venta / cliente</th><th>Fecha</th><th>Total</th><th></th></tr></thead><tbody>
+{% for venta in ultimas_ventas %}<tr><td><strong>{{ venta }}</strong><small>{{ venta.cliente }}</small></td><td>{{ venta.fecha|date:'d M · H:i' }}</td><td class="money">S/ {{ venta.total|floatformat:2 }}</td><td><a class="text-link" href="{% url 'venta_detalle' venta.pk %}" aria-label="Ver {{ venta }}">↗</a></td></tr>{% empty %}<tr><td colspan="4" class="empty">Tu primera venta empieza aquí. <a href="{% url 'venta_nueva' %}">Registrar venta</a></td></tr>{% endfor %}
+</tbody></table></div></section>
+<section class="panel restock"><div class="panel-title"><div><span class="eyebrow">NO PIERDAS DE VISTA</span><h2>Stock por reponer</h2></div><span class="pill amber">{{ alertas|length }}</span></div>
+{% for producto in alertas|slice:':5' %}<div class="stock-row"><span class="product-icon">▦</span><div><strong>{{ producto.nombre }}</strong><small>Mínimo: {{ producto.stock_minimo }} unidades</small></div><span class="pill amber">{{ producto.stock }} uds.</span></div>{% empty %}<p class="empty">Todo en orden. No hay alertas de stock.</p>{% endfor %}
+<a class="button secondary wide" href="{% url 'movimiento_nuevo' %}">Registrar entrada →</a></section>
+<section class="panel"><div class="panel-title"><div><h2>Productos más vendidos</h2><p>Unidades acumuladas en tus ventas.</p></div></div>
+{% for producto in populares %}<div class="ranking"><span class="rank-number">0{{ forloop.counter }}</span><strong>{{ producto.nombre_producto }}</strong><span>{{ producto.unidades }} unidades</span></div>{% empty %}<p class="empty">Los productos aparecerán cuando registres ventas.</p>{% endfor %}</section>
+<section class="quick-card"><span class="eyebrow">CADA MOVIMIENTO CUENTA</span><h2>Un inventario claro empieza con buenos registros.</h2><p>Registra las entradas y salidas para conocer siempre tus existencias.</p><a href="{% url 'movimientos' %}" class="text-link">Consultar movimientos →</a></section></div>
+{% endblock %}

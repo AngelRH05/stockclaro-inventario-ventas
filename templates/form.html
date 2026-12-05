@@ -1,0 +1,5 @@
+{% extends 'base.html' %}{% block content %}<a class="back-link" href="{% url volver %}">← Volver</a>
+<div class="page-heading"><div><h1>{{ titulo }}<span class="accent">.</span></h1><p>{{ descripcion }}</p></div></div>
+<section class="panel form-panel"><form method="post">{% csrf_token %}{{ form.non_field_errors }}<div class="form-grid">
+{% for field in form %}<div class="field {% if field.field.widget.input_type == 'checkbox' %}checkbox-field{% endif %}"><label for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{{ field.errors }}{% if field.help_text %}<small>{{ field.help_text }}</small>{% endif %}</div>{% endfor %}</div>
+<div class="form-actions"><a class="button secondary" href="{% url volver %}">Cancelar</a><button class="button">Guardar registro →</button></div></form></section>{% endblock %}

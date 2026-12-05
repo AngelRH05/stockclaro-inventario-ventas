@@ -1,0 +1,28 @@
+{% load static %}<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}StockClaro · Inventario y ventas{% endblock %}</title>
+<link rel="stylesheet" href="{% static 'app.css' %}"><script src="{% static 'app.js' %}" defer></script></head>
+<body>
+{% if user.is_authenticated %}
+<aside class="sidebar">
+  <a class="brand" href="{% url 'inicio' %}"><span class="brand-icon">S</span> StockClaro<span class="brand-dot">.</span></a>
+  <p class="nav-label">ESPACIO DE TRABAJO</p>
+  <nav aria-label="Navegación principal">
+    <a class="{% if seccion == 'inicio' %}selected{% endif %}" href="{% url 'inicio' %}"><span>◫</span> Resumen</a>
+    <a class="{% if seccion == 'productos' %}selected{% endif %}" href="{% url 'productos' %}"><span>▦</span> Productos</a>
+    <a class="{% if seccion == 'movimientos' %}selected{% endif %}" href="{% url 'movimientos' %}"><span>⇄</span> Movimientos</a>
+    <a class="{% if seccion == 'ventas' %}selected{% endif %}" href="{% url 'ventas' %}"><span>▤</span> Ventas</a>
+  </nav>
+  <div class="sidebar-note"><span class="status-dot"></span> Tu negocio, en orden<p>Controla tus existencias y cada venta desde un solo lugar.</p></div>
+  <div class="account"><span class="avatar">{{ user.username|first|upper }}</span><div><strong>{{ user.username }}</strong><small>Mi espacio</small></div>
+    <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="logout" title="Cerrar sesión" aria-label="Cerrar sesión">↗</button></form>
+  </div>
+</aside>
+{% endif %}
+<main class="{% if user.is_authenticated %}main{% else %}login-main{% endif %}">
+{% if user.is_authenticated %}<header class="topbar"><span>Mi tienda <span class="muted">/ Gestión comercial</span></span><span class="local-badge">Proyecto académico</span></header>{% endif %}
+<div class="content">
+{% for message in messages %}<div role="status" class="notice {{ message.tags }}">{{ message }}</div>{% endfor %}
+{% block content %}{% endblock %}
+</div>
+</main></body></html>
